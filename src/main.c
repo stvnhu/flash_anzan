@@ -23,7 +23,7 @@ static void on_ended(GObject *object, GParamSpec *pspec, gpointer user_data) {
 }
 
 static void play_beep(void) {
-  GtkMediaStream *stream = gtk_media_file_new_for_filename("./audio/beep.wav");
+  GtkMediaStream *stream = gtk_media_file_new_for_resource("/com/github/stvnhu/flash_anzan/audio/beep.wav");
   gtk_media_stream_set_volume(stream, 0.6);
   g_signal_connect(stream, "notify::ended", G_CALLBACK(on_ended), NULL);
   gtk_media_stream_play(stream);
