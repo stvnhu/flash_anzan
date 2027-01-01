@@ -18,11 +18,13 @@ typedef struct {
 
 static global_data_t global_data = {0};
 
-static void on_ended(GObject *object, GParamSpec *pspec, gpointer user_data) {
+static void on_ended(GObject *object, GParamSpec *pspec, gpointer user_data)
+{
   g_object_unref(object);
 }
 
-static void play_beep(void) {
+static void play_beep(void)
+{
   GtkMediaStream *stream = gtk_media_file_new_for_resource("/com/github/stvnhu/flash_anzan/audio/beep.wav");
   gtk_media_stream_set_volume(stream, 0.6);
   g_signal_connect(stream, "notify::ended", G_CALLBACK(on_ended), NULL);
